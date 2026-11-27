@@ -107,13 +107,30 @@ export const OPPORTUNITIES = [
   { name: "Young Living Opportunity", href: "https://www.youngliving.com/en_US/opportunity/products?sponsorid=792585&enrollerid=792585&utm_campaign=s5_79510" },
 ];
 
-export const BOOK = {
-  title: "Nutrition and Integrative Medicine for Clinicians: Volume 2",
+export const BOOKS_INTRO = {
   kicker: "Now Available",
-  text: "Mystery illnesses can be helped, and this book lays the groundwork for it. Building on its predecessor, this essential peer-reviewed resource helps practitioners evaluate illnesses that are difficult to diagnose and put patients on a healthy path to recovery.",
-  cta: "Order on Amazon",
-  href: "https://www.amazon.com/Nutrition-Integrative-Medicine-Clinicians-Two/dp/0367428954/ref=tmm_hrd_swatch_0?_encoding=UTF8&qid=&sr=",
+  title: "Nutrition and Integrative Medicine for Clinicians",
 };
+
+// Both books edited by Dr. Bakhru. The newest comes first.
+export const BOOKS = [
+  {
+    badge: "New · Volume 2",
+    title: "Nutrition and Integrative Medicine for Clinicians: Volume 2",
+    text: "Mystery illnesses can be helped, and this book lays the groundwork for it. Building on its predecessor, this essential peer-reviewed resource helps practitioners evaluate illnesses that are difficult to diagnose and put patients on a healthy path to recovery.",
+    cover: "/images/291bb9816f.jpg",
+    href: "https://www.amazon.com/Nutrition-Integrative-Medicine-Clinicians-Two/dp/0367428954/?tag=httpwwwthecen-20",
+    cta: "Order on Amazon",
+  },
+  {
+    badge: "Volume 1",
+    title: "Nutrition and Integrative Medicine: A Primer for Clinicians",
+    text: "While medical professionals continue to practice traditional allopathic medicine, the public has turned toward nutritional and integrative medical therapies, especially for addressing the proliferation of chronic diseases.",
+    cover: "/images/c04acf7477.jpg",
+    href: "https://www.amazon.com/dp/1498759483?tag=httpwwwthecen-20",
+    cta: "Order on Amazon",
+  },
+];
 
 export const QA = {
   kicker: "Taylor & Francis Editor Q&A",

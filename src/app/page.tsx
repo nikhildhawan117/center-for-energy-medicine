@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import { BOOK, QA, WELCOME, PRODUCTS, SERVICES, BRAND_BANNERS } from "@/content/site";
+import { BOOKS, BOOKS_INTRO, QA, WELCOME, PRODUCTS, SERVICES, BRAND_BANNERS } from "@/content/site";
 import { getLatestPosts } from "@/content/posts";
 
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
@@ -87,6 +87,60 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Books */}
+      <section className="bg-teal-deep py-16 text-cream sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
+              {BOOKS_INTRO.kicker}
+            </p>
+            <h2 className="font-display mt-3 text-3xl font-semibold sm:text-4xl">
+              {BOOKS_INTRO.title}
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {BOOKS.map((book) => (
+              <article
+                key={book.title}
+                className="flex flex-col items-center gap-6 rounded-3xl border border-cream/15 bg-cream/5 p-6 text-center sm:flex-row sm:items-stretch sm:p-8 sm:text-left"
+              >
+                <a
+                  href={book.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0"
+                  aria-label={`${book.title} on Amazon`}
+                >
+                  <img
+                    src={book.cover}
+                    alt={`Cover of ${book.title}`}
+                    loading="lazy"
+                    className="w-32 rounded-lg shadow-xl transition-transform hover:scale-105"
+                  />
+                </a>
+                <div className="flex flex-1 flex-col items-center sm:items-start">
+                  <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">
+                    {book.badge}
+                  </p>
+                  <h3 className="font-display mt-2 text-xl leading-snug font-semibold">
+                    {book.title}
+                  </h3>
+                  <p className="mt-3 mb-5 text-sm leading-relaxed text-cream/85">{book.text}</p>
+                  <a
+                    href={book.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-block self-center rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-105 sm:self-start"
+                  >
+                    {book.cta}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Shop products */}
       <section className="bg-parchment py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -127,43 +181,6 @@ export default function HomePage() {
                 </div>
               </a>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Book */}
-      <section className="bg-teal-deep py-16 text-cream sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 md:grid-cols-3">
-            <div className="flex justify-center gap-4 md:col-span-1">
-              <img
-                src="/images/291bb9816f.jpg"
-                alt="Nutrition and Integrative Medicine for Clinicians"
-                loading="lazy"
-                className="w-32 rounded-lg shadow-xl"
-              />
-              <img
-                src="/images/c04acf7477.jpg"
-                alt="Nutrition and Integrative Medicine book"
-                loading="lazy"
-                className="w-32 rounded-lg shadow-xl"
-              />
-            </div>
-            <div className="text-center md:col-span-2 md:text-left">
-              <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
-                {BOOK.kicker}
-              </p>
-              <h2 className="font-display mt-3 text-3xl font-semibold sm:text-4xl">{BOOK.title}</h2>
-              <p className="mt-5 max-w-2xl text-cream/85">{BOOK.text}</p>
-              <a
-                href={BOOK.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-block rounded-full bg-gold px-8 py-3 text-sm font-semibold text-ink transition-transform hover:scale-105"
-              >
-                {BOOK.cta}
-              </a>
-            </div>
           </div>
         </div>
       </section>
