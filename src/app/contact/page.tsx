@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { SITE } from "@/content/site";
 import { FORMSPREE_ENDPOINT, openMailApp, sendToFormspree } from "@/lib/formspree";
@@ -26,6 +27,15 @@ export default function ContactPage() {
           If this is an emergency, please contact your own doctor or go to the ER.
           Contact Dr. Bakhru at {SITE.phone} in an emergency only if she is your
           established primary.
+        </p>
+        <p className="mt-3">
+          Sending a message does not create a doctor–patient relationship, and messages are not
+          a secure way to share health information. Please do not include test results or other
+          private medical details; call the office instead. See our{" "}
+          <Link href="/disclaimer" className="font-semibold underline">
+            Medical Disclaimer
+          </Link>
+          .
         </p>
       </div>
 

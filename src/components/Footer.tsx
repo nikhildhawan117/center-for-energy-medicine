@@ -129,8 +129,22 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-cream/15">
+        <p className="mx-auto max-w-6xl px-4 pt-5 text-xs leading-relaxed text-cream/70 sm:px-6">
+          The information on this website is for educational purposes only and is not medical
+          advice. Using this website or contacting the office through it does not create a
+          doctor–patient relationship. In an emergency, call 911.{" "}
+          <Link href="/disclaimer" className="underline hover:text-gold">
+            Medical Disclaimer
+          </Link>
+        </p>
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-cream/60 sm:flex-row sm:px-6">
-          <p>Copyright © {SITE.doctor}. All Rights Reserved.</p>
+          <p>
+            Copyright © {SITE.doctor}. All Rights Reserved.
+            <span aria-hidden="true"> · </span>
+            <Link href="/disclaimer" className="hover:text-gold">
+              Medical Disclaimer
+            </Link>
+          </p>
           <p>Rebuilt with care from the original site archive.</p>
         </div>
       </div>
