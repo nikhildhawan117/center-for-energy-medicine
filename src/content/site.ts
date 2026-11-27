@@ -99,7 +99,7 @@ export const PRODUCTS = [
 export const BRAND_BANNERS = [
   { name: "Thorne", img: "/images/c6638762ed.png", href: "https://www.thorne.com/u/arunabakrumd" },
   { name: "Meology", img: "/images/88575658e9.png", href: "https://meology.shaklee.com/?lang=en_US&country=US&site=arunabakhru" },
-  { name: "Young Living", img: "/images/a33e107fc4.jpg", href: "https://www.youngliving.com/en_US/products/essential-oils?sponsorid=792585&enrollerid=792585&utm_campaign=s5_79510" },
+  { name: "Young Living", img: "/images/a33e107fc4.jpg", href: "https://www.youngliving.com/us/en/referral/792585" },
 ];
 
 export const OPPORTUNITIES = [
