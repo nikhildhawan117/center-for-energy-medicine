@@ -182,7 +182,7 @@ export const TESTIMONIALS = [
 export const ABOUT = {
   title: "About Dr. Aruna Bakhru",
   intro:
-    "After completing her Bachelor's degree in Medicine and Surgery from Lady Hardinge Medical College, University of Delhi, India, she completed her residency at Prince George's Hospital Center, Maryland, U.S.A. She is in private practice in Poughkeepsie, NY.",
+    "After completing her Bachelor's degree in Medicine and Surgery from Lady Hardinge Medical College, University of Delhi, India, she completed her residency at University of Maryland Capital Region Medical Center, Maryland, U.S.A. She is in private practice in Poughkeepsie, NY.",
   paragraphs: [
     "Although she also has a conventional internal medicine practice, her real passion lies in integrating conventional medicine with the energy field model. Using meridian stress assessment readings to find hidden patterns in a person's energy field, she restores balance with homeopathy, flower remedies, nutrition, herbal medicine, essential oils, and even chakra remedies.",
     "She also uses emotional stress integration to find abnormal thought patterns that interfere with wellness, then guided imagery to help the patient break free of limiting thought patterns.",
