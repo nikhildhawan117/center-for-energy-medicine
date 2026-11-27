@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import { BOOKS, BOOKS_INTRO, QA, WELCOME, PRODUCTS, SERVICES, BRAND_BANNERS } from "@/content/site";
+import { BOOKS, BOOKS_INTRO, QA, WELCOME, PRODUCTS, SERVICES, BRAND_BANNERS, FULLSCRIPT } from "@/content/site";
 import { getLatestPosts } from "@/content/posts";
 
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
@@ -133,6 +133,35 @@ export default function HomePage() {
             weight-loss products, to skin care, healthy hair, and green and non-toxic
             household products.
           </p>
+          {/* Dr. Bakhru's own store */}
+          <a
+            href={FULLSCRIPT.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mx-auto mt-10 flex max-w-3xl flex-col items-center gap-6 overflow-hidden rounded-3xl border border-teal-soft bg-cream p-5 transition-shadow hover:shadow-lg sm:flex-row sm:p-6"
+          >
+            <img
+              src={FULLSCRIPT.img}
+              alt="Shop my trusted products, from Fullscript"
+              loading="lazy"
+              className="w-52 shrink-0 rounded-2xl sm:w-56"
+            />
+            <div className="text-center sm:text-left">
+              <p className="text-sm font-semibold tracking-[0.2em] text-teal uppercase">
+                Dr. Bakhru&apos;s Online Store
+              </p>
+              <h3 className="font-display mt-2 text-2xl font-semibold text-ink group-hover:text-teal">
+                Shop on Fullscript
+              </h3>
+              <p className="mt-3 text-ink-soft">
+                Order supplements and wellness products through Dr. Bakhru&apos;s Fullscript store.
+              </p>
+              <span className="mt-5 inline-block rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-ink transition-transform group-hover:scale-105">
+                Shop now
+              </span>
+            </div>
+          </a>
+
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3">
             {PRODUCTS.map((p) => (
               <a

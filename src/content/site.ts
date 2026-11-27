@@ -260,3 +260,10 @@ export const FORM_DOCS = [
   { name: "Health Questionnaire", file: "health_questionnaire.pdf" },
   { name: "New York Living Will", file: "newyork_living_will.pdf" },
 ];
+
+// Dr. Bakhru's own online store (shown at the top of the shop section on the home page).
+export const FULLSCRIPT = {
+  name: "Fullscript",
+  href: "https://us.fullscript.com/s/abakhru-md/shop",
+  img: "/images/fullscript-banner.jpg",
+};
