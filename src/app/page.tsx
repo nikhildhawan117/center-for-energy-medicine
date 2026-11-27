@@ -19,23 +19,6 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Brand banners */}
-      <section className="border-b border-teal-soft bg-cream">
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 py-8 sm:grid-cols-3 sm:px-6">
-          {BRAND_BANNERS.map((b) => (
-            <a
-              key={b.name}
-              href={b.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="overflow-hidden rounded-2xl border border-teal-soft transition-shadow hover:shadow-lg"
-            >
-              <img src={b.img} alt={b.name} className="h-28 w-full object-cover" loading="lazy" />
-            </a>
-          ))}
-        </div>
-      </section>
-
       {/* Welcome */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
         <SectionHeading kicker="Welcome" title={WELCOME.title} />
@@ -181,6 +164,26 @@ export default function HomePage() {
                 </div>
               </a>
             ))}
+          </div>
+
+          {/* Brand storefronts */}
+          <div className="mt-14 border-t border-teal-soft pt-10">
+            <p className="text-center text-sm font-semibold tracking-[0.2em] text-teal uppercase">
+              Shop by brand
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {BRAND_BANNERS.map((b) => (
+                <a
+                  key={b.name}
+                  href={b.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="overflow-hidden rounded-2xl border border-teal-soft bg-cream transition-shadow hover:shadow-lg"
+                >
+                  <img src={b.img} alt={b.name} className="h-28 w-full object-cover" loading="lazy" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
