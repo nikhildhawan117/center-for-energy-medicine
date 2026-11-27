@@ -55,18 +55,29 @@ export const SERVICES = {
   },
 };
 
+// Each slide carries its own photo, in the same order as the original site's slideshow
+// (slide2, slide1, slide3, slide5), so the words always sit over the right picture.
 export const HERO_SLIDES = [
   {
+    image: "/images/efffe8742f.jpg", // original slide2.jpg
     eyebrow: "Energy Medicine",
     title: "You are more than just your physical body",
     text: "Health lives in the realm of energy. When the field is balanced, the body can heal.",
   },
   {
+    image: "/images/bfb0d89d54.jpg", // original slide1.jpg
     eyebrow: "Mind · Body · Energy",
     title: "The most powerful pharmacy in the world is your mind",
     text: "Thought patterns shape wellness. We help you find the ones holding you back and replace them with healing ones.",
   },
   {
+    image: "/images/4d543b5c48.jpg", // original slide3.jpg
+    eyebrow: "Think About It",
+    title: "Can you touch… or feel… or see… the mind? Why not?",
+    text: "The mind can’t be touched, felt, or seen, yet it shapes every part of your health.",
+  },
+  {
+    image: "/images/472c1e0ada.jpg", // original slide5.jpg
     eyebrow: "Integrative Care",
     title: "Because the mind is in the realm of energy",
     text: "Board-certified internal medicine, woven together with homeopathy, nutrition, herbal medicine, and emotional stress integration.",
@@ -75,11 +86,11 @@ export const HERO_SLIDES = [
 
 export const PRODUCTS = [
   { name: "Vivix", desc: "Cellular rejuvenation blend", img: "/images/fce07071f6.jpg", href: "https://us.shaklee.com/site/arunabakhru/Nutrition/Targeted-Solutions/Aging-Well/Vivix%C2%AE/p/21500?categoryCode=" },
-  { name: "Vitalizer", desc: "Complete daily nutrition", img: null, href: "https://us.shaklee.com/site/arunabakhru/Nutrition/Essential-Nutrition/Multivitamins/Vitalizer%E2%84%A2-Gold/p/20284?categoryCode=1" },
+  { name: "Vitalizer", desc: "Complete daily nutrition", img: "/images/vitalizer.png", href: "https://us.shaklee.com/site/arunabakhru/Nutrition/Essential-Nutrition/Multivitamins/Vitalizer%E2%84%A2-Gold/p/20284?categoryCode=1" },
   { name: "Personal Care", desc: "Clean skin & body care", img: "/images/a0b3042b0a.jpg", href: "https://us.shaklee.com/site/arunabakhru/Personal-Care/c/400" },
   { name: "Healthy Home", desc: "Non-toxic household", img: "/images/ef9d4dd748.jpg", href: "https://us.shaklee.com/site/arunabakhru/Green-Home/c/500" },
   { name: "Essential Oils", desc: "Pure therapeutic oils", img: "/images/65d9a8e8b3.jpg", href: "https://www.youngliving.com/en_US/products/essential-oils/singles?sponsorid=792585&enrollerid=792585&utm_campaign=s5_79510" },
-  { name: "Thorne Basics Bundle", desc: "Foundational nutrients", img: "/images/c6638762ed.png", href: "https://s.thorne.com/nit6d" },
+  { name: "Thorne Basics Bundle", desc: "Foundational nutrients", img: "/images/a4080a8b09.png", href: "https://s.thorne.com/nit6d" },
   { name: "Hair Care", desc: "Healthy hair nutrition", img: "/images/2879ca8e14.jpg", href: "https://www.youngliving.com/us/en/category/hair-care?sort=%7B%22sort%22%3A%5B%7B%22field%22%3A%22sort_string_name%22%2C%22direction%22%3A%22ASC%22%7D%2C%7B%22field%22%3A%22sort_number_price%22%2C%22direction%22%3A%22ASC%22%7D%5D%7D" },
   { name: "Oral Care", desc: "Natural oral health", img: "/images/e23ef88ce8.jpg", href: "https://www.youngliving.com/us/en/category/dental-care?sort=%7B%22sort%22%3A%5B%7B%22field%22%3A%22sort_string_name%22%2C%22direction%22%3A%22ASC%22%7D%2C%7B%22field%22%3A%22sort_number_price%22%2C%22direction%22%3A%22ASC%22%7D%5D%7D" },
   { name: "Healthy Weight", desc: "Sustainable weight wellness", img: "/images/7e671c2627.jpg", href: "https://us.shaklee.com/site/arunabakhru/Nutrition/Healthy-Weight/c/300" },
@@ -94,13 +105,6 @@ export const BRAND_BANNERS = [
 export const OPPORTUNITIES = [
   { name: "Shaklee Distributor Benefits", href: "https://us.shaklee.com/site/arunabakhru/distributor-benefits" },
   { name: "Young Living Opportunity", href: "https://www.youngliving.com/en_US/opportunity/products?sponsorid=792585&enrollerid=792585&utm_campaign=s5_79510" },
-];
-
-export const HERO_IMAGES = [
-  "/images/bfb0d89d54.jpg",
-  "/images/efffe8742f.jpg",
-  "/images/4d543b5c48.jpg",
-  "/images/472c1e0ada.jpg",
 ];
 
 export const BOOK = {

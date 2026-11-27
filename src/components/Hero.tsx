@@ -2,45 +2,52 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HERO_SLIDES, HERO_IMAGES, SITE } from "@/content/site";
+import { HERO_SLIDES, SITE } from "@/content/site";
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
 
+  // Restarts whenever the slide changes, so picking a dot isn't immediately overridden by the timer.
   useEffect(() => {
-    const t = setInterval(() => setIndex((i) => (i + 1) % HERO_SLIDES.length), 6000);
-    return () => clearInterval(t);
-  }, []);
-
-  const slide = HERO_SLIDES[index];
+    const t = setTimeout(() => setIndex((i) => (i + 1) % HERO_SLIDES.length), 6000);
+    return () => clearTimeout(t);
+  }, [index]);
 
   return (
     <section className="relative overflow-hidden bg-teal-deep text-cream">
-      {HERO_IMAGES.map((src, i) => (
+      {HERO_SLIDES.map((s, i) => (
         <div
-          key={src}
+          key={s.image}
           className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
           style={{
-            backgroundImage: `url(${src})`,
-            opacity: i === index % HERO_IMAGES.length ? 1 : 0,
+            backgroundImage: `url(${s.image})`,
+            opacity: i === index ? 1 : 0,
           }}
           aria-hidden
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-teal-deep/90 via-teal-deep/60 to-teal-deep/20" />
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
-          {slide.eyebrow}
-        </p>
-        <h1
-          key={index}
-          className="font-display mt-4 max-w-3xl text-4xl leading-tight font-semibold sm:text-6xl"
-        >
-          {slide.title}
-        </h1>
-        <p key={`t-${index}`} className="mt-5 max-w-2xl text-lg text-cream/85">
-          {slide.text}
-        </p>
+      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
+        {/* All slides share one grid cell, so the hero is always as tall as the tallest slide
+            and the background photos never resize when the slide changes. */}
+        <div className="grid">
+          {HERO_SLIDES.map((s, i) => (
+            <div
+              key={s.title}
+              className={`col-start-1 row-start-1 transition-[opacity,visibility] duration-700 [text-shadow:0_1px_2px_rgba(0,0,0,0.85),0_0_14px_rgba(0,0,0,0.7),0_2px_26px_rgba(0,0,0,0.5)] ${
+                i === index ? "visible opacity-100" : "invisible opacity-0"
+              }`}
+              aria-hidden={i !== index}
+            >
+              <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
+                {s.eyebrow}
+              </p>
+              <h1 className="font-display mt-4 max-w-3xl text-4xl leading-tight font-semibold sm:text-6xl">
+                {s.title}
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg font-medium text-cream">{s.text}</p>
+            </div>
+          ))}
+        </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/about"
@@ -50,12 +57,12 @@ export default function Hero() {
           </Link>
           <Link
             href="/contact"
-            className="rounded-full border border-cream/40 px-6 py-3 text-sm font-semibold text-cream hover:bg-cream/10"
+            className="rounded-full border border-cream/60 bg-black/25 px-6 py-3 text-sm font-semibold text-cream hover:bg-black/40"
           >
             Contact the Office
           </Link>
         </div>
-        <div className="mt-10 flex gap-2">
+        <div className="mt-7 flex gap-2">
           {HERO_SLIDES.map((s, i) => (
             <button
               key={s.title}
