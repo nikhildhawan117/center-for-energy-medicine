@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { NAV, OPPORTUNITIES, SITE, SOCIALS } from "@/content/site";
+import { FORMSPREE_ENDPOINT, openMailApp, sendToFormspree } from "@/lib/formspree";
 
 export default function Footer() {
+  const [signup, setSignup] = useState<"idle" | "sending" | "sent" | "mailto" | "error">("idle");
+
   return (
     <footer className="bg-teal-deep text-cream">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
@@ -72,13 +76,25 @@ export default function Footer() {
           </p>
           <form
             className="mt-4 flex gap-2"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              const data = new FormData(e.currentTarget);
+              const form = e.currentTarget;
+              const data = new FormData(form);
               const email = data.get("email");
-              window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
-                "Mailing list signup"
-              )}&body=${encodeURIComponent(`Please add ${email} to the mailing list.`)}`;
+
+              if (!FORMSPREE_ENDPOINT) {
+                // No Formspree id configured yet: fall back to the visitor's email app.
+                openMailApp("Mailing list signup", `Please add ${email} to the mailing list.`);
+                setSignup("mailto");
+                return;
+              }
+
+              data.set("_subject", "Mailing list signup");
+              data.set("form", "newsletter");
+              setSignup("sending");
+              const ok = await sendToFormspree(data);
+              if (ok) form.reset();
+              setSignup(ok ? "sent" : "error");
             }}
           >
             <input
@@ -88,13 +104,28 @@ export default function Footer() {
               placeholder="Email address"
               className="w-full rounded-full border border-cream/30 bg-cream/10 px-4 py-2 text-sm text-cream placeholder:text-cream/50 focus:border-gold focus:outline-none"
             />
+            <input
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <button
               type="submit"
-              className="shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink"
+              disabled={signup === "sending"}
+              className="shrink-0 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink disabled:opacity-60"
             >
-              Join
+              {signup === "sending" ? "Joining…" : "Join"}
             </button>
           </form>
+          <p role="status" aria-live="polite" className="mt-2 min-h-[1.25rem] text-xs text-cream/80">
+            {signup === "sent" && "Thank you! You're on the list."}
+            {signup === "mailto" && "Your email app should have opened. Just hit send there."}
+            {signup === "error" &&
+              `Sorry, that didn't go through. Please try again or email ${SITE.email}.`}
+          </p>
         </div>
       </div>
       <div className="border-t border-cream/15">

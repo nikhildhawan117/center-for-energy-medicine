@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { SITE } from "@/content/site";
+import { FORMSPREE_ENDPOINT, openMailApp, sendToFormspree } from "@/lib/formspree";
 
 export default function ContactPage() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mailto" | "error">("idle");
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
@@ -30,32 +31,41 @@ export default function ContactPage() {
 
       <div className="mt-10 grid gap-10 md:grid-cols-5">
         <div className="md:col-span-3">
-          {sent ? (
+          {status === "sent" || status === "mailto" ? (
             <div className="rounded-3xl border border-teal-soft bg-teal-soft/50 p-10 text-center">
               <p className="font-display text-2xl font-semibold text-teal-deep">
                 Thank you!
               </p>
               <p className="mt-3 text-ink-soft">
-                Your email app should have opened with your message addressed to the
-                office. Just hit send there and we will get back to you soon.
+                {status === "sent"
+                  ? "Your message was sent to the office. We will get back to you soon."
+                  : "Your email app should have opened with your message addressed to the office. Just hit send there and we will get back to you soon."}
               </p>
             </div>
           ) : (
             <form
               className="space-y-5 rounded-3xl border border-teal-soft bg-cream p-7 sm:p-8"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                const data = new FormData(e.currentTarget);
+                const form = e.currentTarget;
+                const data = new FormData(form);
                 const first = data.get("first");
                 const last = data.get("last");
                 const email = data.get("email");
                 const message = data.get("message");
                 const subject = `Website contact from ${first} ${last}`;
-                const body = `Name: ${first} ${last}\nEmail: ${email}\n\n${message}`;
-                window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
-                  subject
-                )}&body=${encodeURIComponent(body)}`;
-                setSent(true);
+
+                if (!FORMSPREE_ENDPOINT) {
+                  // No Formspree id configured yet: fall back to the visitor's email app.
+                  openMailApp(subject, `Name: ${first} ${last}\nEmail: ${email}\n\n${message}`);
+                  setStatus("mailto");
+                  return;
+                }
+
+                data.set("name", `${first} ${last}`);
+                data.set("_subject", subject);
+                setStatus("sending");
+                setStatus((await sendToFormspree(data)) ? "sent" : "error");
               }}
             >
               <div className="grid gap-5 sm:grid-cols-2">
@@ -94,12 +104,26 @@ export default function ContactPage() {
                   className="mt-1 w-full rounded-xl border border-teal-soft bg-white px-4 py-2.5 text-ink focus:border-teal focus:outline-none"
                 />
               </label>
+              {/* honeypot: people never see this, spam bots fill it in */}
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <button
                 type="submit"
-                className="w-full rounded-full bg-teal py-3 text-sm font-semibold text-cream hover:bg-teal-deep sm:w-auto sm:px-10"
+                disabled={status === "sending"}
+                className="w-full rounded-full bg-teal py-3 text-sm font-semibold text-cream hover:bg-teal-deep disabled:opacity-60 sm:w-auto sm:px-10"
               >
-                Send Message
+                {status === "sending" ? "Sending…" : "Send Message"}
               </button>
+              <p role="status" aria-live="polite" className="min-h-[1.25rem] text-sm text-red-800">
+                {status === "error" &&
+                  `Sorry, your message could not be sent. Please try again, call ${SITE.phone}, or email ${SITE.email}.`}
+              </p>
             </form>
           )}
         </div>
