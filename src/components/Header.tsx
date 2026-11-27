@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NAV, SITE } from "@/content/site";
+import { NAV } from "@/content/site";
 
 export default function Header() {
   const pathname = usePathname();
@@ -21,25 +21,33 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === item.href
-                  ? "bg-teal text-cream"
-                  : "text-ink-soft hover:bg-teal-soft hover:text-teal-deep"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <a
-            href={SITE.phoneHref}
-            className="ml-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-gold-soft"
-          >
-            {SITE.phone}
-          </a>
+          {NAV.map((item) =>
+            item.href === "/contact" ? (
+              // The one call-to-action in the menu: Contact is a gold pill.
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`ml-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-gold-soft ${
+                  pathname === item.href ? "ring-2 ring-teal ring-offset-2 ring-offset-cream" : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+                  pathname === item.href
+                    ? "bg-teal text-cream"
+                    : "text-ink-soft hover:bg-teal-soft hover:text-teal-deep"
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <button
@@ -59,24 +67,32 @@ export default function Header() {
 
       {open && (
         <nav className="border-t border-teal-soft bg-cream px-4 py-3 md:hidden">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
-                pathname === item.href ? "bg-teal text-cream" : "text-ink-soft"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <a
-            href={SITE.phoneHref}
-            className="mt-2 block rounded-lg bg-gold px-3 py-2.5 text-center text-sm font-semibold text-ink"
-          >
-            Call {SITE.phone}
-          </a>
+          {NAV.map((item) =>
+            item.href === "/contact" ? (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`mt-2 block rounded-lg bg-gold px-3 py-2.5 text-center text-sm font-semibold text-ink ${
+                  pathname === item.href ? "ring-2 ring-teal" : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  pathname === item.href ? "bg-teal text-cream" : "text-ink-soft"
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
         </nav>
       )}
     </header>
