@@ -5,7 +5,7 @@ export const SITE = {
   phone: "(845) 463-1044",
   phoneHref: "tel:+18454631044",
   city: "Poughkeepsie, NY",
-  email: "info@thecenterforenergymedicine.com",
+  email: "thecenterforenergymedicine@gmail.com",
 };
 
 export const NAV = [
@@ -90,14 +90,14 @@ export const PRODUCTS = [
   { name: "Personal Care", desc: "Clean skin & body care", img: "/images/a0b3042b0a.jpg", href: "https://us.shaklee.com/site/arunabakhru/Personal-Care/c/400" },
   { name: "Healthy Home", desc: "Non-toxic household", img: "/images/ef9d4dd748.jpg", href: "https://us.shaklee.com/site/arunabakhru/Green-Home/c/500" },
   { name: "Essential Oils", desc: "Pure therapeutic oils", img: "/images/65d9a8e8b3.jpg", href: "https://www.youngliving.com/en_US/products/essential-oils/singles?sponsorid=792585&enrollerid=792585&utm_campaign=s5_79510" },
-  { name: "Thorne Basics Bundle", desc: "Foundational nutrients", img: "/images/a4080a8b09.png", href: "https://s.thorne.com/nit6d" },
+  { name: "Thorne Foundational Stack", desc: "Foundational nutrients", img: "/images/a4080a8b09.png", href: "https://s.thorne.com/PP3LQ" },
   { name: "Hair Care", desc: "Healthy hair nutrition", img: "/images/2879ca8e14.jpg", href: "https://www.youngliving.com/us/en/category/hair-care?sort=%7B%22sort%22%3A%5B%7B%22field%22%3A%22sort_string_name%22%2C%22direction%22%3A%22ASC%22%7D%2C%7B%22field%22%3A%22sort_number_price%22%2C%22direction%22%3A%22ASC%22%7D%5D%7D" },
   { name: "Oral Care", desc: "Natural oral health", img: "/images/e23ef88ce8.jpg", href: "https://www.youngliving.com/us/en/category/dental-care?sort=%7B%22sort%22%3A%5B%7B%22field%22%3A%22sort_string_name%22%2C%22direction%22%3A%22ASC%22%7D%2C%7B%22field%22%3A%22sort_number_price%22%2C%22direction%22%3A%22ASC%22%7D%5D%7D" },
   { name: "Healthy Weight", desc: "Sustainable weight wellness", img: "/images/7e671c2627.jpg", href: "https://us.shaklee.com/site/arunabakhru/Nutrition/Healthy-Weight/c/300" },
 ];
 
 export const BRAND_BANNERS = [
-  { name: "Thorne", img: "/images/c6638762ed.png", href: "https://s.thorne.com/hCq4C" },
+  { name: "Thorne", img: "/images/c6638762ed.png", href: "https://www.thorne.com/u/arunabakrumd" },
   { name: "Meology", img: "/images/88575658e9.png", href: "https://meology.shaklee.com/?lang=en_US&country=US&site=arunabakhru" },
   { name: "Young Living", img: "/images/a33e107fc4.jpg", href: "https://www.youngliving.com/en_US/products/essential-oils?sponsorid=792585&enrollerid=792585&utm_campaign=s5_79510" },
 ];

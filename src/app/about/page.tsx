@@ -17,7 +17,7 @@ export default function AboutPage() {
       <div className="mt-8 grid gap-8 rounded-3xl border border-teal-soft bg-parchment p-8 sm:p-10 md:grid-cols-3">
         <div className="md:col-span-1">
           <img
-            src="/images/ff5b7d2a23.jpg"
+            src="/images/dr-bakhru.jpg"
             alt="Dr. Aruna Bakhru"
             className="mx-auto w-48 rounded-2xl border-4 border-cream shadow-lg"
           />
