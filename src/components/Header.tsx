@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV } from "@/content/site";
+import { scrollTopIfCurrent } from "@/lib/scroll";
 
 export default function Header() {
   const pathname = usePathname();
@@ -12,7 +13,11 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-teal-soft bg-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-3">
+        <Link
+          href="/"
+          onClick={(e) => scrollTopIfCurrent(e, "/", pathname)}
+          className="flex items-center gap-3"
+        >
           <img
             src="/images/logo.png"
             alt="The Center for Energy Medicine"
@@ -27,6 +32,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(e) => scrollTopIfCurrent(e, item.href, pathname)}
                 aria-current={pathname === item.href ? "page" : undefined}
                 className={`ml-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-gold-soft ${
                   pathname === item.href ? "ring-2 ring-teal ring-offset-2 ring-offset-cream" : ""
@@ -38,6 +44,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(e) => scrollTopIfCurrent(e, item.href, pathname)}
                 className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
                   pathname === item.href
                     ? "bg-teal text-cream"
@@ -72,7 +79,10 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  scrollTopIfCurrent(e, item.href, pathname);
+                  setOpen(false);
+                }}
                 aria-current={pathname === item.href ? "page" : undefined}
                 className={`mt-2 block rounded-lg bg-gold px-3 py-2.5 text-center text-sm font-semibold text-ink ${
                   pathname === item.href ? "ring-2 ring-teal" : ""
@@ -84,7 +94,10 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  scrollTopIfCurrent(e, item.href, pathname);
+                  setOpen(false);
+                }}
                 className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
                   pathname === item.href ? "bg-teal text-cream" : "text-ink-soft"
                 }`}

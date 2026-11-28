@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV, OPPORTUNITIES, SITE, SOCIALS } from "@/content/site";
 import { FORMSPREE_ENDPOINT, openMailApp, sendToFormspree } from "@/lib/formspree";
+import { scrollTopIfCurrent } from "@/lib/scroll";
 
 export default function Footer() {
+  const pathname = usePathname();
   const [signup, setSignup] = useState<"idle" | "sending" | "sent" | "mailto" | "error">("idle");
 
   return (
@@ -43,7 +46,11 @@ export default function Footer() {
           <ul className="mt-3 space-y-2">
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-sm text-cream/85 hover:text-gold">
+                <Link
+                  href={item.href}
+                  onClick={(e) => scrollTopIfCurrent(e, item.href, pathname)}
+                  className="text-sm text-cream/85 hover:text-gold"
+                >
                   {item.label}
                 </Link>
               </li>
